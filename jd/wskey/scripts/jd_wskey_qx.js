@@ -9,7 +9,8 @@
 
   var KEY = 'JD_WSCK';
   var TIME_KEY = 'JD_WSCK_TIME';
-  var DEBUG_KEY = 'JD_WSCK_DEBUG_ONCE_V3';
+  var LAST_PIN_KEY = 'JD_WSCK_LAST_PIN';
+  var DEBUG_API_KEY = 'JD_WSCK_DEBUG_API_V4';
 
   function notify(subtitle, content) {
     console.log('[jd_wskey] ' + subtitle + ' | ' + content);
@@ -37,22 +38,36 @@
     var mWskey = cookie.match(/(?:^|;\s*)wskey=([^;]+)/i);
     var mPin = cookie.match(/(?:^|;\s*)(?:pt_)?pin=([^;]+)/i);
 
+    // 顺手缓存 pt_pin / pin（部分请求可能只带 wskey 不带 pin）
+    if (mPin && mPin[1].trim()) {
+      $prefs.setValueForKey(mPin[1].trim(), LAST_PIN_KEY);
+    }
+
     console.log('[jd_wskey] hit ' + host + ' cookieLen=' + cookie.length + ' wskey=' + (!!mWskey) + ' pin=' + (!!mPin));
 
-    try {
-      if (!$prefs.valueForKey(DEBUG_KEY)) {
-        notify(
-          '诊断-脚本已触发',
-          'host=' + host + '\nCookie长度=' + cookie.length + '\n含wskey=' + (!!mWskey) + ' 含pin=' + (!!mPin)
-        );
-        $prefs.setValueForKey('1', DEBUG_KEY);
-      }
-    } catch (e) {}
+    // 针对 api.m.jd.com 单独弹一次诊断，避免被 mars.jd.com 占掉
+    if (host === 'api.m.jd.com') {
+      try {
+        if (!$prefs.valueForKey(DEBUG_API_KEY)) {
+          notify(
+            '诊断-api.m已命中',
+            'Cookie长度=' + cookie.length + '\n含wskey=' + (!!mWskey) + ' 含pin=' + (!!mPin)
+          );
+          $prefs.setValueForKey('1', DEBUG_API_KEY);
+        }
+      } catch (e) {}
+    }
 
-    if (!cookie || !mWskey || !mPin) { done(); return; }
+    if (!mWskey) { done(); return; }
 
     var wskey = mWskey[1].trim();
-    var pin = mPin[1].trim();
+    var pin = (mPin && mPin[1].trim()) || ($prefs.valueForKey(LAST_PIN_KEY) || '').trim();
+    if (!pin) {
+      notify('抓到wskey但缺pin', '请先刷新一下京东“我的”页面后再试');
+      done();
+      return;
+    }
+
     try { pin = encodeURIComponent(decodeURIComponent(pin)); } catch (e) {}
 
     var value = 'pin=' + pin + ';wskey=' + wskey + ';';
