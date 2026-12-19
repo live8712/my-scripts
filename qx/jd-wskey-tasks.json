@@ -1,6 +1,7 @@
 {
-  "name": "jd-wskey Tasks",
+  "name": "京东 WSKey 推送任务",
+  "description": "定时将 BoxJS 中的 JD_WSCK 推送并启用到青龙面板",
   "task": [
-    "0 */6 * * * https://raw.githubusercontent.com/live8712/my-scripts/main/jd/wskey/scripts/jd_wskey_to_ql_qx.js, tag=jdwskey"
+    "0 */6 * * * https://raw.githubusercontent.com/live8712/my-scripts/main/jd/wskey/scripts/jd_wskey_to_ql_qx.js, tag=wskey推送青龙, img-url=https://raw.githubusercontent.com/Orz-3/mini/master/Color/jd.png, enabled=true"
   ]
 }
