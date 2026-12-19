@@ -14,14 +14,17 @@ jd/wskey/
 
 配套订阅配置在仓库的 `qx/` 和 `boxjs/` 文件夹（按用途分开，便于按需拉取）。
 
-## 订阅地址
+## 订阅地址（直连 GitHub，不走 CDN）
 
-| 用途 | 地址 |
-|---|---|
-| QX 订阅 | `https://cdn.jsdelivr.net/gh/live8712/my-scripts@main/qx/jd-wskey.conf` |
-| BoxJS 订阅 | `https://cdn.jsdelivr.net/gh/live8712/my-scripts@main/boxjs/jd-wskey.json` |
+| 用途 | 导入入口 | 地址 |
+|---|---|---|
+| 抓包规则 | QX → 重写 | `https://raw.githubusercontent.com/live8712/my-scripts/main/qx/jd-wskey.conf` |
+| 定时推送 | QX → 任务 | `https://raw.githubusercontent.com/live8712/my-scripts/main/qx/jd-wskey-tasks.json` |
+| 青龙配置面板 | BoxJS → 添加订阅 | `https://raw.githubusercontent.com/live8712/my-scripts/main/boxjs/jd-wskey.json` |
 
-用订阅后，脚本 URL 已写死在 `qx/jd-wskey.conf` 里，**不用手动填"你的脚本地址"**。
+> ⚠️ 两个 QX 地址要**分别导入**：`.conf` 进「重写」、`.json` 进「任务」。之前三合一 conf 若被误导入「任务」入口，会报 `Invalid Line [rewrite_local]`——现在已拆开，不会再出这个错。
+
+用订阅后，脚本 URL 已写死在订阅文件里，**不用手动填"你的脚本地址"**。
 
 ## 密钥填在哪（两种，选一）
 
@@ -55,7 +58,7 @@ var MANUAL_SEC = '';   // Client Secret
 
 ### 定时怎么改
 
-在 `qx/jd-wskey.conf` 改 cron 那行（`0 */6 * * *` = 每 6 小时），或导入后直接在 QX 任务列表里改。定时不含密钥，随便改。
+在 `qx/jd-wskey-tasks.json` 改 cron 那行（`0 */6 * * *` = 每 6 小时），或导入后直接在 QX 任务列表里改。定时不含密钥，随便改。
 
 ### 为什么仓库必须公开
 
@@ -63,7 +66,7 @@ QX 请求脚本 URL 时不带认证头，`raw.githubusercontent.com` 和 jsDeliv
 
 ## 完整步骤
 
-1. **QX 导入订阅**：配置/资源 → 引用(远程资源) → 粘贴 QX 订阅地址 → rewrite/task/MITM 全到位
+1. **QX 导入两个订阅**：设置 → 引用(远程资源) → 「重写」粘贴 `.conf` 地址、「任务」粘贴 `.json` 地址（分开导入）
 2. **BoxJS 导入订阅**：应用 → 添加订阅 → 粘贴 BoxJS 订阅地址 → 面板出现后填青龙三项
 3. **抓一次**：QX 开 MITM + 装证书并信任 → 打开京东 APP 刷新首页 → 通知"已写入 BoxJS"
 4. **推送验证**：QX 任务列表手动跑一次「wskey推送青龙」→ 通知"成功"即闭环

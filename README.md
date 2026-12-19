@@ -12,22 +12,25 @@ my-scripts/
 │   │   └── README.md            # 该脚本详细说明 + 两种填密钥方法
 │   └── auto-review/             # 自动评价浏览器扩展（无密钥）
 ├── qx/                          # Quantumult X 订阅配置
-│   └── jd-wskey.conf            # → 引用 jd/wskey/scripts/ 下的脚本
+│   ├── jd-wskey.conf            # 重写订阅 → 导入「重写」入口（抓包规则）
+│   └── jd-wskey-tasks.json      # 任务订阅 → 导入「任务」入口（定时推送）
 └── boxjs/                       # BoxJS 订阅配置
     └── jd-wskey.json            # → 青龙配置面板
 ```
 
-**为什么要分开**：QX 订阅只放 `qx/`、BoxJS 订阅只放 `boxjs/`、脚本放 `jd/`。以后加新脚本就按同样规则归位，互不干扰。
+**为什么要拆成两个 QX 文件**：QX 的「重写」和「任务」是两种不同格式，解析器不通用。如果把三合一的 `.conf` 误导入「任务」入口，会报 `Invalid Line [rewrite_local]`。现在拆开后各进各的入口，不会再报错。
 
-## 订阅地址
+**为什么要分开目录**：QX 订阅只放 `qx/`、BoxJS 订阅只放 `boxjs/`、脚本放 `jd/`。以后加新脚本就按同样规则归位，互不干扰。
 
-| 用途 | 地址 |
-|---|---|
-| QX 订阅 | `https://cdn.jsdelivr.net/gh/live8712/my-scripts@main/qx/jd-wskey.conf` |
-| BoxJS 订阅 | `https://cdn.jsdelivr.net/gh/live8712/my-scripts@main/boxjs/jd-wskey.json` |
+## 订阅地址（直连 GitHub，不走 CDN）
 
-jsDelivr 国内访问快，仓库更新后会自动拉新版。刚上传有 CDN 缓存时可改用：
-`https://raw.githubusercontent.com/live8712/my-scripts/main/...`
+| 用途 | 导入入口 | 地址 |
+|---|---|---|
+| 抓包规则 | QX → 重写 | `https://raw.githubusercontent.com/live8712/my-scripts/main/qx/jd-wskey.conf` |
+| 定时推送 | QX → 任务 | `https://raw.githubusercontent.com/live8712/my-scripts/main/qx/jd-wskey-tasks.json` |
+| 青龙配置面板 | BoxJS → 添加订阅 | `https://raw.githubusercontent.com/live8712/my-scripts/main/boxjs/jd-wskey.json` |
+
+> 注意两个 QX 地址要分别导入到「重写」和「任务」，不要混。想要 CDN 加速版把 `raw.githubusercontent.com/live8712/my-scripts/main/` 换成 `cdn.jsdelivr.net/gh/live8712/my-scripts@main/` 即可。
 
 ## 安全说明
 
@@ -39,9 +42,9 @@ jsDelivr 国内访问快，仓库更新后会自动拉新版。刚上传有 CDN 
 
 ## 快速开始
 
-1. QX 导入 `qx/jd-wskey.conf` → 抓包/定时任务规则自动到位
+1. QX 导入两个订阅：`jd-wskey.conf` 进「重写」、`jd-wskey-tasks.json` 进「任务」
 2. BoxJS 导入 `boxjs/jd-wskey.json` → 填青龙地址/CID/Secret（仅一次）
 3. QX 开 MITM + 信任证书 → 打开京东 APP 刷新首页 → 抓到 wskey
-4. 手动跑一次推送任务验证
+4. 手动跑一次「wskey推送青龙」任务验证
 
 详细见 `jd/wskey/README.md` 和 `jd/auto-review/使用教程.md`。

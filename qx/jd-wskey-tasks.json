@@ -1,0 +1,6 @@
+{
+  "name": "jd-wskey Tasks",
+  "task": [
+    "0 */6 * * * https://raw.githubusercontent.com/live8712/my-scripts/main/jd/wskey/scripts/jd_wskey_to_ql_qx.js, tag=wskey推送青龙"
+  ]
+}
