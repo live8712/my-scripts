@@ -43,7 +43,8 @@
     if (!cookie) { done(); return; }
 
     var mWskey = cookie.match(/(?:^|;\s*)wskey=([^;]+)/i);
-    var mPin = cookie.match(/(?:^|;\s*)pin=([^;]+)/i);
+    // 京东请求头里 pin 可能是 pin= 也可能是 pt_pin=，两种都要认
+    var mPin = cookie.match(/(?:^|;\s*)(?:pt_)?pin=([^;]+)/i);
     if (!mWskey || !mPin) { done(); return; }
 
     var wskey = mWskey[1].trim();
