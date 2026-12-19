@@ -388,7 +388,7 @@
 
   $('qlGrant').addEventListener('click', () => {
     const origin = qlOrigin();
-    if (!origin) { qlLog('青龙地址不对。要写完整地址，例如 http://192.168.68.88:5700', false); return; }
+    if (!origin) { qlLog('青龙地址不对。要写完整地址，例如 http://192.168.x.x:5700', false); return; }
     chrome.permissions.request({ origins: [origin + '/*'] }, (granted) => {
       qlLog(granted ? ('已授权 ' + origin) : '没授权，提交会被浏览器拦住', granted);
     });

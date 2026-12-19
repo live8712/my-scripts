@@ -62,7 +62,7 @@ var JDAR_DEFAULTS = {
   riskStop: true,           // 页面出现「正在维修 / 系统繁忙 / 安全验证」就立刻停手
 
   // ---- 青龙 CK 管理（只存本机，手动点才提交）----
-  qlBase: '',              // 青龙地址，含端口，例如 http://192.168.68.88:5700
+  qlBase: '',              // 青龙地址，含端口，例如 http://192.168.x.x:5700
   qlClientId: '',
   qlClientSecret: '',
   qlEnvName: 'JD_COOKIE',

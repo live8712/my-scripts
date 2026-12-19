@@ -22,7 +22,7 @@
           "name": "青龙地址",
           "val": "",
           "type": "text",
-          "placeholder": "http://192.168.68.88:5700",
+          "placeholder": "http://192.168.x.x:5700",
           "desc": "青龙面板完整地址，含端口。手机能访问到才行（局域网 IP 或域名）。末尾不要带 /"
         },
         {
@@ -30,7 +30,7 @@
           "name": "Client ID",
           "val": "",
           "type": "text",
-          "placeholder": "Rx7-5PCeDsJM",
+          "placeholder": "你的ClientID",
           "desc": "青龙 OpenAPI 的 Client ID（系统设置 → 应用设置），不是网页登录用户名"
         },
         {
