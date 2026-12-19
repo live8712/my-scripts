@@ -17,6 +17,7 @@
 
   var KEY = 'JD_WSCK';
   var TIME_KEY = 'JD_WSCK_TIME';
+  var DEBUG_KEY = 'JD_WSCK_DEBUG_ONCE';
 
   function notify(subtitle, content) {
     try {
@@ -40,6 +41,20 @@
   try {
     var headers = $request.headers || {};
     var cookie = headers.Cookie || headers.cookie || headers.COOKIE || '';
+    var url = $request.url || '';
+
+    // 临时诊断：首次触发时报告一次，定位后移除。只报一次，避免刷屏。
+    try {
+      if (!$prefs.valueForKey(DEBUG_KEY)) {
+        var host = (url.match(/:\/\/([^/]+)/) || [,''])[1];
+        var hasWskey = /(?:^|;\s*)wskey=/i.test(cookie);
+        var hasPin = /(?:^|;\s*)(?:pt_)?pin=/i.test(cookie);
+        notify('诊断', '脚本已触发',
+          'host=' + host + '\nCookie长度=' + cookie.length + '\n含wskey=' + hasWskey + ' 含pin=' + hasPin);
+        $prefs.setValueForKey('1', DEBUG_KEY);
+      }
+    } catch (e) {}
+
     if (!cookie) { done(); return; }
 
     var mWskey = cookie.match(/(?:^|;\s*)wskey=([^;]+)/i);
