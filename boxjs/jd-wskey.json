@@ -1,0 +1,55 @@
+{
+  "id": "jdwskey.live8712.sub",
+  "name": "京东WSKey自动续期",
+  "author": "@live8712",
+  "icon": "https://raw.githubusercontent.com/Orz-3/mini/master/jd.png",
+  "repo": "https://github.com/live8712/my-scripts",
+  "desc": "填一次青龙信息，抓包脚本自动存 wskey，定时任务自动推青龙",
+  "apps": [
+    {
+      "id": "JDWSKEY",
+      "name": "京东WSKey → 青龙",
+      "desc": "青龙地址/CID/Secret 只存在你自己的 BoxJS 里，不会进公开仓库",
+      "keys": [
+        "JDWSKEY_QL_URL",
+        "JDWSKEY_QL_CID",
+        "JDWSKEY_QL_SEC",
+        "JD_WSCK"
+      ],
+      "settings": [
+        {
+          "id": "JDWSKEY_QL_URL",
+          "name": "青龙地址",
+          "val": "",
+          "type": "text",
+          "placeholder": "http://192.168.68.88:5700",
+          "desc": "青龙面板完整地址，含端口。手机能访问到才行（局域网 IP 或域名）。末尾不要带 /"
+        },
+        {
+          "id": "JDWSKEY_QL_CID",
+          "name": "Client ID",
+          "val": "",
+          "type": "text",
+          "placeholder": "Rx7-5PCeDsJM",
+          "desc": "青龙 OpenAPI 的 Client ID（系统设置 → 应用设置），不是网页登录用户名"
+        },
+        {
+          "id": "JDWSKEY_QL_SEC",
+          "name": "Client Secret",
+          "val": "",
+          "type": "text",
+          "placeholder": "青龙应用密钥",
+          "desc": "青龙 OpenAPI 的 Secret。注意：这个值只存在本机 BoxJS，不会上传到任何仓库。"
+        },
+        {
+          "id": "JD_WSCK",
+          "name": "抓到的 WSKey（自动）",
+          "val": "",
+          "type": "textarea",
+          "rows": 3,
+          "desc": "由抓包脚本自动写入，格式 pin=xxx;wskey=xxx;。一般不用手改。"
+        }
+      ]
+    }
+  ]
+}
