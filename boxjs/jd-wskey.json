@@ -2,7 +2,7 @@
   "id": "jdwskey.live8712.sub",
   "name": "京东WSKey自动续期",
   "author": "@live8712",
-  "icon": "https://raw.githubusercontent.com/Orz-3/mini/master/jd.png",
+  "icon": "https://raw.githubusercontent.com/Orz-3/mini/master/Color/jd.png",
   "repo": "https://github.com/live8712/my-scripts",
   "desc": "填一次青龙信息，抓包脚本自动存 wskey，定时任务自动推青龙",
   "apps": [
@@ -10,6 +10,10 @@
       "id": "JDWSKEY",
       "name": "京东WSKey → 青龙",
       "desc": "青龙地址/CID/Secret 只存在你自己的 BoxJS 里，不会进公开仓库",
+      "icons": [
+        "https://raw.githubusercontent.com/Orz-3/mini/master/Color/jd.png",
+        "https://raw.githubusercontent.com/Orz-3/mini/master/Color/jd.png"
+      ],
       "keys": [
         "JDWSKEY_QL_URL",
         "JDWSKEY_QL_CID",
